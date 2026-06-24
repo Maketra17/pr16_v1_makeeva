@@ -1,0 +1,58 @@
+﻿<Window x:Class="_16_1_maakeeva.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_16_1_maakeeva"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="550" Width="800">
+
+    <Grid Margin="10">
+        <StackPanel Orientation="Vertical">
+            <Label Content="Информация о студентах" Background="Coral" FontSize="20" HorizontalAlignment="Center" Height="40"/>
+
+            <!-- Ввод данных -->
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Label Content="Фамилия:" Width="80" FontSize="16" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtSurname" Width="150" FontSize="16" Margin="0,0,20,0"/>
+                <Label Content="Группа:" Width="60" FontSize="16" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cmbGroup" Width="120" FontSize="16">
+                    <ComboBoxItem Content="Группа Пр-21"/>
+                    <ComboBoxItem Content="Группа Пр-22"/>
+                    <ComboBoxItem Content="Группа Пр-31"/>
+                    <ComboBoxItem Content="Группа Пр-32"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- Кнопка добавления -->
+            <Button x:Name="b1" Content="Добавить студента" FontSize="16" Foreground="White" Click="Add_Click" Width="200" Height="35" Background="Blue" Margin="0,10,0,10"/>
+
+            <!-- Фильтрация и сортировка -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Label Content="Фильтр по группе:" Width="120" FontSize="14" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cmbFilter" Width="120" FontSize="14" SelectionChanged="Filter_Changed">
+                    <ComboBoxItem Content="Все группы" IsSelected="True"/>
+                    <ComboBoxItem Content="Группа Пр-21"/>
+                    <ComboBoxItem Content="Группа Пр-22"/>
+                    <ComboBoxItem Content="Группа Пр-31"/>
+                    <ComboBoxItem Content="Группа Пр-32"/>
+                </ComboBox>
+
+                <Label Content="Сортировка:" Width="80" FontSize="14" VerticalAlignment="Center" Margin="30,0,0,0"/>
+                <ComboBox x:Name="cmbSort" Width="120" FontSize="14" SelectionChanged="Sort_Changed">
+                    <ComboBoxItem Content="По фамилии" IsSelected="True"/>
+                    <ComboBoxItem Content="По группе"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- DataGrid -->
+            <DataGrid x:Name="dgStudents" AutoGenerateColumns="True" FontSize="16" Height="250" Margin="0,0,0,10"/>
+
+            <!-- Кнопки управления -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Удалить выбранного" FontSize="16" Foreground="White" Width="160" Height="35" Click="Delete_Selected" Background="Red" Margin="0,0,20,0"/>
+                <Button Content="Очистить список" FontSize="16" Foreground="White" Width="160" Height="35" Click="Clear_List" Background="Gray"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
